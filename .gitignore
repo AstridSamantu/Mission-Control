@@ -1,0 +1,10 @@
+# generated: run ./run_all.sh to rebuild
+.deps/
+var/
+__pycache__/
+*.pyc
+results_partial/
+data/pack/envs/env_radu_skb/build/
+data/pack/envs/env_radu_skb/results/
+*.vvp
+.venv/

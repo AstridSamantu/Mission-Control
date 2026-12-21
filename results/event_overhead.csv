@@ -1,0 +1,24 @@
+metric,value
+job,doc_scan --repeat 30 (720 items x 3 stages)
+rounds_each,11
+job_time_median_s_events_off,0.5560
+job_time_median_s_events_on,0.5000
+event_overhead_pct,3.7
+event_overhead_median_paired_pct,6.1
+job_cpu_spread_pct,68
+job_cpu_median_s_events_off,0.5490
+job_cpu_median_s_events_on,0.5000
+emit_us_per_event,1.46
+estimated_overhead_pct_from_emit_cost,0.6
+events_per_run,2160
+bad_events,0
+mc1_bytes_per_event,43.1
+json_bytes_per_event,93.7
+board_parse_us_per_event,2.66
+progress_updates_visible_events_off,0
+progress_updates_visible_events_on,2160
+same_result_with_and_without_events,yes
+job_times_s_events_off,0.6900 0.7310 0.7010 0.4620 0.5560 0.4870 0.6660 0.6680 0.4550 0.4500 0.4360
+job_times_s_events_on,0.7340 0.7170 0.4750 0.6280 0.6830 0.4600 0.6940 0.4520 0.4610 0.5000 0.4710
+job_cpu_s_events_off,0.6850 0.7310 0.7010 0.4560 0.5490 0.4860 0.6540 0.6670 0.4540 0.4490 0.4360
+job_cpu_s_events_on,0.7300 0.7150 0.4680 0.6280 0.6800 0.4590 0.6940 0.4520 0.4580 0.5000 0.4690

@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mission Control</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <span class="logo" aria-hidden="true"></span>
+    <div>
+      <h1>Mission Control</h1>
+      <p class="sub">one local board for every verification environment</p>
+    </div>
+  </div>
+  <div class="conn">
+    <span id="conn" class="conn-dot off" title="live connection">connecting…</span>
+    <span id="delay" class="muted" title="time from a test's exit to this page showing it">update delay —</span>
+  </div>
+</header>
+
+<section class="summary" aria-label="summary">
+  <div class="counters" id="counters"></div>
+  <div class="rate">
+    <div class="rate-head"><span id="rate-label">pass rate —</span><span id="trend" class="muted"></span></div>
+    <div class="bar" id="bar"></div>
+    <div class="muted small" id="batch-info"></div>
+  </div>
+  <div class="actions">
+    <button id="run-all" class="primary">Run all</button>
+    <button id="run-sel">Run selected</button>
+    <button id="stop-all" class="danger">Stop all</button>
+    <button id="add-open" title="add a test: a named variant of a listed test, with its own seeds and plusargs">+ Add a test</button>
+    <button id="reload" title="re-read the manifests folder: a new manifest file adds an environment">Reload manifests</button>
+    <label class="seedbox">seeds <input id="seeds" placeholder="default" size="8" aria-label="seeds for the next run"></label>
+    <label class="seedbox" title="show the reason and the evidence line of every verdict; off: only when you press why? on a test"><input type="checkbox" id="why-all"> show why</label>
+  </div>
+</section>
+
+<main class="grid">
+  <div id="envs" class="envs"></div>
+  <aside class="side">
+    <section class="panel" id="log-panel">
+      <div class="panel-head">
+        <h2>Log</h2>
+        <span id="log-title" class="muted small">pick a test's log</span>
+        <button type="button" id="log-why" class="mini hidden" aria-expanded="false" title="show why the board gave this verdict">why?</button>
+      </div>
+      <div id="log-verdict" class="verdict-box hidden"></div>
+      <pre id="log" class="log" aria-live="polite"></pre>
+    </section>
+
+    <section class="panel">
+      <h2>Run time <span class="muted small">(latest run of each test)</span></h2>
+      <div id="timing"><p class="muted small">How long each test ran appears here once a test has started.</p></div>
+    </section>
+
+    <section class="panel">
+      <h2>Jobs <span class="muted small">(progress events)</span></h2>
+      <div id="jobs"><p class="muted small">No job has run yet.</p></div>
+    </section>
+
+    <section class="panel">
+      <h2>History</h2>
+      <div id="history" class="history"></div>
+    </section>
+
+    <section class="panel">
+      <h2>Manifest validator</h2>
+      <pre id="validator" class="log small-log"></pre>
+    </section>
+  </aside>
+</main>
+
+<dialog id="add-dialog" class="add-dialog">
+  <form id="add-form" autocomplete="off">
+    <h2>Add a test</h2>
+    <p class="muted small">A named variant of a test the environment already lists, with its own seeds and plusargs. The environment's scripts are not changed.</p>
+    <label>environment <select id="f-env" required></select></label>
+    <label>based on <select id="f-base" required></select></label>
+    <label>name <input id="f-name" required pattern="[A-Za-z0-9_.\-]{1,64}" placeholder="e.g. smoke_long"></label>
+    <label>seeds <input id="f-seeds" placeholder="1, 5, 42"></label>
+    <label>plusargs <input id="f-plus" placeholder="+VERBOSE=1"></label>
+    <div class="form-row">
+      <button type="submit" class="primary">Add</button>
+      <button type="button" id="f-addrun">Add and run</button>
+      <button type="button" id="add-cancel">Cancel</button>
+    </div>
+    <p id="f-msg" class="small"></p>
+  </form>
+</dialog>
+
+<dialog id="art-dialog"><form method="dialog"><h2 id="art-title"></h2><div id="art-body" class="art-body"></div><button>Close</button></form></dialog>
+
+<footer class="foot muted small">States: queued · running · passed · failed · timed out · error. A test that hangs or is killed ends as <b>timed out</b>, never as passed. Press <b>why?</b> on a test to see the reason and the evidence line of its verdict. Verdict rules: docs/INTERFACE.md.</footer>
+<script src="/static/app.js"></script>
+</body>
+</html>

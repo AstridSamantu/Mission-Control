@@ -1,0 +1,17 @@
+# input: S2 no jsonschema: checks/tmr_export
+# scenario: jsonschema is not installed (tests/fixtures/nodeps shadows it)
+# command: python3 verifica.py tmr_export
+# cwd: data/pack/envs/env_andrei_checks
+# ended: exited
+# exit code: 0
+# duration: 0.08 s
+---- runner output ----
+
+rezultat: ESUAT
+---- by hand: python3 common/validate.py run directly (exit 1) ----
+Traceback (most recent call last):
+  File "data/pack/envs/env_andrei_checks/common/validate.py", line 14, in <module>
+    from jsonschema import Draft202012Validator
+  File "tests/fixtures/nodeps/jsonschema.py", line 2, in <module>
+    raise ImportError("jsonschema is not installed (simulated by tests/fixtures/nodeps)")
+ImportError: jsonschema is not installed (simulated by tests/fixtures/nodeps)

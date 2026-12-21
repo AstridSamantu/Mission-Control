@@ -1,0 +1,6 @@
+<?xml version="1.0"?>
+<testsuite name="skb" tests="1" failures="1">
+  <testcase classname="skb" name="smoke_nightly"><failure message="see system-out"/><system-out><![CDATA[TEST FAILED sent 175 got 35 errors 35
+- /home/claude/out/stage_final/Final_T11_Nume/data/pack/envs/env_radu_skb/tb/tb_skb_smoke.sv:25: Verilog $finish
+]]></system-out></testcase>
+</testsuite>

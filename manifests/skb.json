@@ -1,0 +1,26 @@
+{
+  "manifest_version": 1,
+  "name": "skb",
+  "description": "Radu - SKB-Stream valid/ready buffer on Verilator, runner regress.py (unchanged), verdict in JUnit",
+  "kind": "tests",
+  "root": "../data/pack/envs/env_radu_skb",
+  "requires": ["verilator", "make", "g++"],
+  "list": {"tests": ["smoke", "smoke_nightly", "smoke_eco17"]},
+  "run": {"command": "{python} regress.py -t {test} -s {seed}", "timeout_s": 180, "max_parallel": 1},
+  "seeds": {"supported": true, "default": [1], "effective": true},
+  "plusargs": false,
+  "log": {"files": ["results/junit_{test}.xml"]},
+  "verdict": {
+    "ok_exit_codes": [0],
+    "error_patterns": ["^Traceback \\(most recent call last\\)", "^%Error"],
+    "fail_patterns": ["^TEST FAILED\\b"],
+    "pass_pattern": "^TEST PASSED\\b",
+    "junit": {"path": "results/junit_{test}.xml", "must_be_fresh": true}
+  },
+  "runner_verdict": {"junit": "results/junit_{test}.xml"},
+  "notes": [
+    "regress.py has no list option: the three tests are copied from its table T (regress.py:6).",
+    "regress.py prints only 'done'. When Verilator fails it writes no JUnit file, so an old file could be read as the verdict: must_be_fresh (D-07).",
+    "Build and results folders are per test name, so one test at a time (max_parallel 1)."
+  ]
+}

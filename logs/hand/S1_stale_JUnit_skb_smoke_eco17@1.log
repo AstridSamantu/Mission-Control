@@ -1,0 +1,22 @@
+# input: S1 stale JUnit: skb/smoke_eco17@1
+# scenario: a passing junit_smoke_eco17.xml from an earlier run is left in results/ (1 h old)
+# command: python3 regress.py -t smoke_eco17 -s 1
+# cwd: data/pack/envs/env_radu_skb
+# ended: exited
+# exit code: 0
+# duration: 0.08 s
+---- runner output ----
+done
+---- by hand: results/junit_smoke_eco17.xml (modified 3600 s ago) ----
+<?xml version="1.0"?>
+<testsuite name="skb" tests="1" failures="0">
+  <testcase classname="skb" name="smoke_eco17"><system-out><![CDATA[TEST PASSED (81 beats)
+- /home/claude/out/stage_final/Final_T11_Nume/data/pack/envs/env_radu_skb/tb/tb_skb_smoke.sv:25: Verilog $finish
+]]></system-out></testcase>
+</testsuite>
+---- by hand: verilator --lint-only rtl/skb_stream_eco17.sv (exit 1) ----
+%Error: rtl/skb_stream_eco17.sv:26:3: syntax error, unexpected assign, expecting ',' or ';'
+   26 |   assign m_valid = (count != 2'd0);
+      |   ^~~~~~
+%Error: Exiting due to 1 error(s)
+

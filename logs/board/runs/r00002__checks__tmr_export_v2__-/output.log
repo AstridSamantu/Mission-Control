@@ -1,0 +1,6 @@
+FAIL /home/claude/out/stage_final/Final_T11_Nume/data/pack/envs/env_andrei_checks/date/tmr_export_v2.reg.jsonl:1 TMR-CTRL: field EN: outside width 32
+FAIL /home/claude/out/stage_final/Final_T11_Nume/data/pack/envs/env_andrei_checks/date/tmr_export_v2.reg.jsonl:1 TMR-CTRL: field PERIODIC: overlaps another field
+FAIL /home/claude/out/stage_final/Final_T11_Nume/data/pack/envs/env_andrei_checks/date/tmr_export_v2.reg.jsonl:1 TMR-CTRL: field PRESCALE_EN: overlaps another field
+10 records, 1 invalid
+
+rezultat: ESUAT

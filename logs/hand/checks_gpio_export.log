@@ -1,0 +1,20 @@
+# input: checks/gpio_export
+# command: python3 verifica.py gpio_export
+# cwd: data/pack/envs/env_andrei_checks
+# ended: exited
+# exit code: 1
+# duration: 0.03 s
+---- runner output ----
+Traceback (most recent call last):
+  File "data/pack/envs/env_andrei_checks/verifica.py", line 10, in <module>
+    text = f.read_text()
+  File "/usr/local/lib/python3.13/pathlib/_local.py", line 546, in read_text
+    return PathBase.read_text(self, encoding, errors, newline)
+           ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/pathlib/_abc.py", line 632, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors, newline=newline) as f:
+         ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/pathlib/_local.py", line 537, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'data/pack/envs/env_andrei_checks/date/gpio_export.reg.jsonl'

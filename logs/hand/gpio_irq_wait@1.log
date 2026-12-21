@@ -1,0 +1,7 @@
+# input: gpio/irq_wait@1
+# command: python3 sim.py --test irq_wait --seed 1 --out logs/hand/out/irq_wait@1
+# cwd: data/pack/envs/env_ioana_gpio
+# ended: killed after 15 s (no exit)
+# exit code: None
+# duration: 15.02 s
+---- runner output ----

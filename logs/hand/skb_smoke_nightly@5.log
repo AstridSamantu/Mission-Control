@@ -1,0 +1,17 @@
+# input: skb/smoke_nightly@5
+# command: python3 regress.py -t smoke_nightly -s 5
+# cwd: data/pack/envs/env_radu_skb
+# ended: exited
+# exit code: 0
+# duration: 6.13 s
+---- runner output ----
+done
+---- by hand: results/junit_smoke_nightly.xml (modified 0 s ago) ----
+<?xml version="1.0"?>
+<testsuite name="skb" tests="1" failures="1">
+  <testcase classname="skb" name="smoke_nightly"><failure message="see system-out"/><system-out><![CDATA[TEST FAILED sent 175 got 35 errors 35
+- /home/claude/out/stage_final/Final_T11_Nume/data/pack/envs/env_radu_skb/tb/tb_skb_smoke.sv:25: Verilog $finish
+]]></system-out></testcase>
+</testsuite>
+---- by hand: verilator --lint-only rtl/skb_stream_nightly.sv (exit 0) ----
+(no messages)

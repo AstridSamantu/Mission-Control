@@ -1,0 +1,11 @@
+# Python packages, exact versions. Only needed by Andrei's validator (data/pack/common/validate.py)
+# and by the doc_scan job; the board itself uses the standard library only.
+# Offline: run_all.sh unpacks these from wheels/ into .deps/ (scripts/install_deps.py), no pip, no network.
+# With pip instead:  python3 -m venv .venv && .venv/bin/pip install --no-index --find-links wheels -r requirements.txt
+jsonschema==4.25.1
+referencing==0.36.2
+jsonschema-specifications==2025.9.1
+rpds-py==0.27.1
+attrs==25.3.0
+typing_extensions==4.15.0
+pypdf==6.1.1

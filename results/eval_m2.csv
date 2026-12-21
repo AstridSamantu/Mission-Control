@@ -1,0 +1,158 @@
+input,metric,tool,value
+gpio/regs_main@1,verdict,true,passed
+gpio/regs_main@1,verdict,board,passed
+gpio/regs_main@1,verdict,runner_baseline,passed
+gpio/regs_main@1,correct,board,1
+gpio/regs_main@1,correct,runner_baseline,1
+gpio/regs_main@1,matches_hand_check,board,1
+gpio/regs_main@1,update_delay_s,board,0.0031
+gpio/regs_rc2@1,verdict,true,failed
+gpio/regs_rc2@1,verdict,board,failed
+gpio/regs_rc2@1,verdict,runner_baseline,failed
+gpio/regs_rc2@1,correct,board,1
+gpio/regs_rc2@1,correct,runner_baseline,1
+gpio/regs_rc2@1,matches_hand_check,board,1
+gpio/regs_rc2@1,update_delay_s,board,0.0029
+gpio/quick_rc2@1,verdict,true,failed
+gpio/quick_rc2@1,verdict,board,failed
+gpio/quick_rc2@1,verdict,runner_baseline,passed
+gpio/quick_rc2@1,correct,board,1
+gpio/quick_rc2@1,correct,runner_baseline,0
+gpio/quick_rc2@1,matches_hand_check,board,1
+gpio/quick_rc2@1,update_delay_s,board,0.0034
+gpio/irq_wait@1,verdict,true,timed_out
+gpio/irq_wait@1,verdict,board,timed_out
+gpio/irq_wait@1,verdict,runner_baseline,hang
+gpio/irq_wait@1,correct,board,1
+gpio/irq_wait@1,correct,runner_baseline,0
+gpio/irq_wait@1,matches_hand_check,board,1
+gpio/irq_wait@1,update_delay_s,board,0.0024
+skb/smoke@1,verdict,true,passed
+skb/smoke@1,verdict,board,passed
+skb/smoke@1,verdict,runner_baseline,passed
+skb/smoke@1,correct,board,1
+skb/smoke@1,correct,runner_baseline,1
+skb/smoke@1,matches_hand_check,board,1
+skb/smoke@1,update_delay_s,board,0.0030
+skb/smoke_nightly@1,verdict,true,failed
+skb/smoke_nightly@1,verdict,board,failed
+skb/smoke_nightly@1,verdict,runner_baseline,failed
+skb/smoke_nightly@1,correct,board,1
+skb/smoke_nightly@1,correct,runner_baseline,1
+skb/smoke_nightly@1,matches_hand_check,board,1
+skb/smoke_nightly@1,update_delay_s,board,0.0039
+skb/smoke_eco17@1,verdict,true,error
+skb/smoke_eco17@1,verdict,board,error
+skb/smoke_eco17@1,verdict,runner_baseline,error
+skb/smoke_eco17@1,correct,board,1
+skb/smoke_eco17@1,correct,runner_baseline,1
+skb/smoke_eco17@1,matches_hand_check,board,1
+skb/smoke_eco17@1,update_delay_s,board,0.0027
+skb/smoke@5,verdict,true,passed
+skb/smoke@5,verdict,board,passed
+skb/smoke@5,verdict,runner_baseline,passed
+skb/smoke@5,correct,board,1
+skb/smoke@5,correct,runner_baseline,1
+skb/smoke@5,matches_hand_check,board,1
+skb/smoke@5,update_delay_s,board,0.0027
+skb/smoke_nightly@5,verdict,true,failed
+skb/smoke_nightly@5,verdict,board,failed
+skb/smoke_nightly@5,verdict,runner_baseline,failed
+skb/smoke_nightly@5,correct,board,1
+skb/smoke_nightly@5,correct,runner_baseline,1
+skb/smoke_nightly@5,matches_hand_check,board,1
+skb/smoke_nightly@5,update_delay_s,board,0.0031
+skb/smoke_eco17@5,verdict,true,error
+skb/smoke_eco17@5,verdict,board,error
+skb/smoke_eco17@5,verdict,runner_baseline,error
+skb/smoke_eco17@5,correct,board,1
+skb/smoke_eco17@5,correct,runner_baseline,1
+skb/smoke_eco17@5,matches_hand_check,board,1
+skb/smoke_eco17@5,update_delay_s,board,0.0032
+checks/tmr_export,verdict,true,passed
+checks/tmr_export,verdict,board,passed
+checks/tmr_export,verdict,runner_baseline,passed
+checks/tmr_export,correct,board,1
+checks/tmr_export,correct,runner_baseline,1
+checks/tmr_export,matches_hand_check,board,1
+checks/tmr_export,update_delay_s,board,0.0035
+checks/tmr_export_v2,verdict,true,failed
+checks/tmr_export_v2,verdict,board,failed
+checks/tmr_export_v2,verdict,runner_baseline,failed
+checks/tmr_export_v2,correct,board,1
+checks/tmr_export_v2,correct,runner_baseline,1
+checks/tmr_export_v2,matches_hand_check,board,1
+checks/tmr_export_v2,update_delay_s,board,0.0032
+checks/gpio_export,verdict,true,error
+checks/gpio_export,verdict,board,error
+checks/gpio_export,verdict,runner_baseline,error
+checks/gpio_export,correct,board,1
+checks/gpio_export,correct,runner_baseline,1
+checks/gpio_export,matches_hand_check,board,1
+checks/gpio_export,update_delay_s,board,0.0029
+S1 stale JUnit: skb/smoke_eco17@1,verdict,true,error
+S1 stale JUnit: skb/smoke_eco17@1,verdict,board,error
+S1 stale JUnit: skb/smoke_eco17@1,verdict,runner_baseline,passed
+S1 stale JUnit: skb/smoke_eco17@1,correct,board,1
+S1 stale JUnit: skb/smoke_eco17@1,correct,runner_baseline,0
+S1 stale JUnit: skb/smoke_eco17@1,matches_hand_check,board,1
+S2 no jsonschema: checks/tmr_export,verdict,true,error
+S2 no jsonschema: checks/tmr_export,verdict,board,error
+S2 no jsonschema: checks/tmr_export,verdict,runner_baseline,failed
+S2 no jsonschema: checks/tmr_export,correct,board,1
+S2 no jsonschema: checks/tmr_export,correct,runner_baseline,0
+S2 no jsonschema: checks/tmr_export,matches_hand_check,board,1
+S3 Ctrl+C: gpio/irq_wait@1,verdict,true,timed_out
+S3 Ctrl+C: gpio/irq_wait@1,verdict,board,timed_out
+S3 Ctrl+C: gpio/irq_wait@1,verdict,runner_baseline,error
+S3 Ctrl+C: gpio/irq_wait@1,correct,board,1
+S3 Ctrl+C: gpio/irq_wait@1,correct,runner_baseline,0
+S3 Ctrl+C: gpio/irq_wait@1,matches_hand_check,board,1
+ALL,inputs,true,16
+REAL,inputs,true,13
+SCENARIOS,inputs,true,3
+ALL,verdicts_correct,board,16
+ALL,verdict_accuracy,board,1.0000
+REAL,verdicts_correct,board,13
+REAL,verdict_accuracy,board,1.0000
+SCENARIOS,verdicts_correct,board,3
+ALL,false_passes,board,0
+ALL,hung_or_killed_shown_timed_out,board,2
+ALL,verdicts_correct,runner_baseline,11
+ALL,verdict_accuracy,runner_baseline,0.6875
+REAL,verdicts_correct,runner_baseline,11
+REAL,verdict_accuracy,runner_baseline,0.8462
+SCENARIOS,verdicts_correct,runner_baseline,0
+ALL,false_passes,runner_baseline,2
+ALL,hung_or_killed_shown_timed_out,runner_baseline,0
+ALL,hung_or_killed_inputs,true,2
+ALL,board_matches_hand_check,board,16
+ALL,update_delay_runs,board,14
+ALL,update_delay_max_s,board,0.0060
+ALL,update_delay_median_s,board,0.0031
+ALL,board_rss_peak_mb,board,23.4000
+ALL,regression_wall_s,board,27.2000
+doc_scan,event_overhead_pct,events_on,3.7000
+doc_scan,event_overhead_median_paired_pct,events_on,6.1000
+doc_scan,job_cpu_spread_pct,events_on,68.0000
+doc_scan,estimated_overhead_pct_from_emit_cost,events_on,0.6000
+doc_scan,emit_us_per_event,events_on,1.4600
+doc_scan,mc1_bytes_per_event,events_on,43.1000
+doc_scan,json_bytes_per_event,events_on,93.7000
+doc_scan,board_parse_us_per_event,events_on,2.6600
+doc_scan,job_time_median_s,events_off,0.5560
+doc_scan,job_time_median_s,events_on,0.5000
+doc_scan,job_cpu_median_s,events_off,0.5490
+doc_scan,job_cpu_median_s,events_on,0.5000
+doc_scan,job_cpu_min_s,events_off,0.4360
+doc_scan,job_cpu_min_s,events_on,0.4520
+doc_scan,events_per_run,events_on,2160
+doc_scan,progress_updates_visible,events_on,2160
+doc_scan,progress_updates_visible,events_off,0
+ALL,unit_and_fault_tests,board,49
+ALL,unit_and_fault_tests_passed,board,49
+ALL,fault_tests,board,40
+ALL,fault_tests_passed,board,40
+ALL,broken_manifests,validator,24
+ALL,broken_manifests_rejected,validator,24
+ALL,manifests_valid,validator,4

@@ -1,0 +1,10 @@
+# input: checks/tmr_export
+# command: python3 verifica.py tmr_export
+# cwd: data/pack/envs/env_andrei_checks
+# ended: exited
+# exit code: 0
+# duration: 0.41 s
+---- runner output ----
+10 records, 0 invalid
+
+rezultat: REUSIT

@@ -1,0 +1,269 @@
+
+== python packages (offline, from wheels/)
+installed offline into .deps/: attrs-25.3.0-py3-none-any.whl, jsonschema-4.25.1-py3-none-any.whl, jsonschema_specifications-2025.9.1-py3-none-any.whl, pypdf-6.1.1-py3-none-any.whl, referencing-0.36.2-py3-none-any.whl, rpds_py-0.27.1-cp313-cp313-manylinux_2_17_x86_64.manylinux2014_x86_64.whl, typing_extensions-4.15.0-py3-none-any.whl
+-- python packages (offline, from wheels/): ok (0s)
+machine: Linux 6.18.44-fc-v1607 x86_64
+os: Ubuntu 24.04.5 LTS
+OK   python3          3.13.18
+OK   iverilog         Icarus Verilog version 12.0 (stable) ()
+OK   vvp              Icarus Verilog runtime version 12.0 (stable) ()
+OK   verilator        Verilator 5.020 2024-01-01 rev (Debian 5.020-1)
+OK   make             GNU Make 4.3
+OK   g++              g++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
+OK   python packages  jsonschema 4.25.1 pypdf 6.1.1
+
+== manifest validator: the 4 manifests
+manifests/checks.json: VALID (3 test(s): tmr_export, tmr_export_v2, gpio_export; 0 warning(s))
+manifests/doc_scan.json: VALID (1 test(s): doc_scan; 0 warning(s))
+manifests/gpio.json: VALID (4 test(s): regs_main, regs_rc2, quick_rc2, irq_wait; 0 warning(s))
+manifests/skb.json: VALID (3 test(s): smoke, smoke_nightly, smoke_eco17; 0 warning(s))
+-- manifest validator: the 4 manifests: ok (0s)
+
+== manifest validator: 24 broken manifests (each must be INVALID)
+tests/fixtures/broken_manifests/b01_not_json.json: INVALID (1 error(s), 0 warning(s))
+  ERROR $: not valid JSON: Expecting property name enclosed in double quotes at line 5 column 19
+tests/fixtures/broken_manifests/b02_missing_run.json: INVALID (1 error(s), 0 warning(s))
+  ERROR run: required key missing
+tests/fixtures/broken_manifests/b03_typo_key.json: INVALID (1 error(s), 0 warning(s))
+  ERROR decription: unknown key (did you mean 'description'?)
+tests/fixtures/broken_manifests/b04_no_test_placeholder.json: INVALID (1 error(s), 0 warning(s))
+  ERROR run.command: must contain {test}
+tests/fixtures/broken_manifests/b05_bad_regex.json: INVALID (1 error(s), 0 warning(s))
+  ERROR verdict.fail_patterns[0]: invalid regex: missing ), unterminated subpattern at position 6
+tests/fixtures/broken_manifests/b06_root_missing.json: INVALID (2 error(s), 0 warning(s))
+  ERROR root: folder not found: ../envs/does_not_exist (relative to broken_manifests/)
+  ERROR run.command: script 'fake.py' not found in root
+tests/fixtures/broken_manifests/b07_absolute_root.json: INVALID (1 error(s), 0 warning(s))
+  ERROR root: absolute path is not portable; give it relative to the manifest file
+tests/fixtures/broken_manifests/b08_no_timeout.json: INVALID (1 error(s), 0 warning(s))
+  ERROR run.timeout_s: required: a hung test must end as timed out
+tests/fixtures/broken_manifests/b09_seed_mismatch.json: INVALID (1 error(s), 0 warning(s))
+  ERROR run.command: seeds.supported is true but the command has no {seed}
+tests/fixtures/broken_manifests/b10_unknown_placeholder.json: INVALID (2 error(s), 0 warning(s))
+  ERROR run.command: unknown placeholder {tst}; allowed: {out}, {plusargs}, {python}, {root}, {seed}, {test}
+  ERROR run.command: must contain {test}
+tests/fixtures/broken_manifests/b11_pattern_matches_everything.json: INVALID (1 error(s), 0 warning(s))
+  ERROR verdict.pass_pattern: pattern matches the empty string, so it would match every log
+tests/fixtures/broken_manifests/b12_no_pass_source.json: INVALID (1 error(s), 0 warning(s))
+  ERROR verdict: no way to decide PASS: give pass_pattern or junit
+tests/fixtures/broken_manifests/b13_exit_code_overlap.json: INVALID (1 error(s), 0 warning(s))
+  ERROR verdict.fail_exit_codes: overlaps ok_exit_codes: [0]
+tests/fixtures/broken_manifests/b14_duplicate_tests.json: INVALID (1 error(s), 0 warning(s))
+  ERROR list.tests: duplicate test names
+tests/fixtures/broken_manifests/b15_plusargs_mismatch.json: INVALID (1 error(s), 0 warning(s))
+  ERROR run.command: plusargs is true but the command has no {plusargs}
+tests/fixtures/broken_manifests/b16_bad_kind.json: INVALID (2 error(s), 0 warning(s))
+  ERROR kind: must be 'tests' or 'job'
+  ERROR list: a job has no test list
+tests/fixtures/broken_manifests/b17_list_both.json: INVALID (1 error(s), 0 warning(s))
+  ERROR list: give exactly one of 'command' or 'tests'
+tests/fixtures/broken_manifests/b18_list_command_fails.json: INVALID (1 error(s), 0 warning(s))
+  ERROR list: list command exit code 2: unknown mode no_such_mode
+tests/fixtures/broken_manifests/b19_script_missing.json: INVALID (1 error(s), 0 warning(s))
+  ERROR run.command: script 'fake_runner.py' not found in root
+tests/fixtures/broken_manifests/b20_negative_timeout.json: INVALID (1 error(s), 0 warning(s))
+  ERROR run.timeout_s: must be > 0 and <= 86400
+tests/fixtures/broken_manifests/b21_unclosed_quote.json: INVALID (1 error(s), 0 warning(s))
+  ERROR run.command: cannot be split into words: No closing quotation
+tests/fixtures/broken_manifests/b22_junit_absolute.json: INVALID (1 error(s), 0 warning(s))
+  ERROR verdict.junit.path: absolute path is not portable
+tests/fixtures/broken_manifests/b23_wrong_version.json: INVALID (1 error(s), 0 warning(s))
+  ERROR manifest_version: must be 1
+tests/fixtures/broken_manifests/b24_list_for_job.json: INVALID (1 error(s), 0 warning(s))
+  ERROR list: a job has no test list
+-- manifest validator: 24 broken manifests (each must be INVALID): ok (0s)
+
+== hand check: every input with the environments' own commands
+passed    gpio/regs_main@1                         exit=0 runner says: *** TEST PASS ***
+failed    gpio/regs_rc2@1                          exit=0 runner says: *** TEST FAIL ***
+failed    gpio/quick_rc2@1                         exit=0 runner says: *** TEST PASS ***
+timed_out gpio/irq_wait@1                          exit=None runner says: (no output)
+passed    skb/smoke@1                              exit=0 runner says: done | JUnit: failures="0"
+failed    skb/smoke_nightly@1                      exit=0 runner says: done | JUnit: failures="1"
+error     skb/smoke_eco17@1                        exit=0 runner says: done | JUnit: none
+passed    skb/smoke@5                              exit=0 runner says: done | JUnit: failures="0"
+failed    skb/smoke_nightly@5                      exit=0 runner says: done | JUnit: failures="1"
+error     skb/smoke_eco17@5                        exit=0 runner says: done | JUnit: none
+passed    checks/tmr_export                        exit=0 runner says: rezultat: REUSIT
+failed    checks/tmr_export_v2                     exit=0 runner says: rezultat: ESUAT
+error     checks/gpio_export                       exit=1 runner says: FileNotFoundError: [Errno 2] No such file or directory: 'data/pack/env
+error     S1 stale JUnit: skb/smoke_eco17@1        exit=0 runner says: done | JUnit: failures="0"
+error     S2 no jsonschema: checks/tmr_export      exit=0 runner says: rezultat: ESUAT
+timed_out S3 Ctrl+C: gpio/irq_wait@1               exit=-2 runner says: KeyboardInterrupt
+wrote results/truth_m1.csv: 16 inputs, 0 evidence not found
+-- hand check: every input with the environments' own commands: ok (43s)
+
+== board evaluation: live server, Run all + seed 5, 3 fault scenarios
+passed    (runner alone: passed ) checks/tmr_export
+failed    (runner alone: failed ) checks/tmr_export_v2
+error     (runner alone: error  ) checks/gpio_export
+passed    (runner alone: passed ) doc_scan/doc_scan
+passed    (runner alone: passed ) gpio/regs_main@1
+failed    (runner alone: failed ) gpio/regs_rc2@1
+failed    (runner alone: passed ) gpio/quick_rc2@1
+timed_out (runner alone: hang   ) gpio/irq_wait@1
+passed    (runner alone: passed ) skb/smoke@1
+failed    (runner alone: failed ) skb/smoke_nightly@1
+error     (runner alone: error  ) skb/smoke_eco17@1
+passed    (runner alone: passed ) skb/smoke@5
+failed    (runner alone: failed ) skb/smoke_nightly@5
+error     (runner alone: error  ) skb/smoke_eco17@5
+error     (runner alone: passed ) S1 stale JUnit: skb/smoke_eco17@1
+error     (runner alone: failed ) S2 no jsonschema: checks/tmr_export
+timed_out (runner alone: error  ) S3 Ctrl+C: gpio/irq_wait@1
+max update delay 0.0060 s over 14 runs; board RSS peak 23.4 MB
+-- board evaluation: live server, Run all + seed 5, 3 fault scenarios: ok (31s)
+
+== progress events: overhead
+job                                      doc_scan --repeat 30 (720 items x 3 stages)
+rounds_each                              11
+job_time_median_s_events_off             0.5560
+job_time_median_s_events_on              0.5000
+event_overhead_pct                       3.7
+event_overhead_median_paired_pct         6.1
+job_cpu_spread_pct                       68
+job_cpu_median_s_events_off              0.5490
+job_cpu_median_s_events_on               0.5000
+emit_us_per_event                        1.46
+estimated_overhead_pct_from_emit_cost    0.6
+events_per_run                           2160
+bad_events                               0
+mc1_bytes_per_event                      43.1
+json_bytes_per_event                     93.7
+board_parse_us_per_event                 2.66
+progress_updates_visible_events_off      0
+progress_updates_visible_events_on       2160
+same_result_with_and_without_events      yes
+-- progress events: overhead: ok (19s)
+
+== unit and fault-injection tests
+OK
+49 tests, 0 failures, 0 errors
+-- unit and fault-injection tests: ok (13s)
+
+== evaluation table
+ALL       inputs                           true             16
+REAL      inputs                           true             13
+SCENARIOS inputs                           true             3
+ALL       verdicts_correct                 board            16
+ALL       verdict_accuracy                 board            1.0000
+REAL      verdicts_correct                 board            13
+REAL      verdict_accuracy                 board            1.0000
+SCENARIOS verdicts_correct                 board            3
+ALL       false_passes                     board            0
+ALL       hung_or_killed_shown_timed_out   board            2
+ALL       verdicts_correct                 runner_baseline  11
+ALL       verdict_accuracy                 runner_baseline  0.6875
+REAL      verdicts_correct                 runner_baseline  11
+REAL      verdict_accuracy                 runner_baseline  0.8462
+SCENARIOS verdicts_correct                 runner_baseline  0
+ALL       false_passes                     runner_baseline  2
+ALL       hung_or_killed_shown_timed_out   runner_baseline  0
+ALL       hung_or_killed_inputs            true             2
+ALL       board_matches_hand_check         board            16
+ALL       update_delay_runs                board            14
+ALL       update_delay_max_s               board            0.0060
+ALL       update_delay_median_s            board            0.0031
+ALL       board_rss_peak_mb                board            23.4000
+ALL       regression_wall_s                board            27.2000
+doc_scan  event_overhead_pct               events_on        3.7000
+doc_scan  event_overhead_median_paired_pct events_on        6.1000
+doc_scan  job_cpu_spread_pct               events_on        68.0000
+doc_scan  estimated_overhead_pct_from_emit_cost events_on        0.6000
+doc_scan  emit_us_per_event                events_on        1.4600
+doc_scan  mc1_bytes_per_event              events_on        43.1000
+doc_scan  json_bytes_per_event             events_on        93.7000
+doc_scan  board_parse_us_per_event         events_on        2.6600
+doc_scan  job_time_median_s                events_off       0.5560
+doc_scan  job_time_median_s                events_on        0.5000
+doc_scan  job_cpu_median_s                 events_off       0.5490
+doc_scan  job_cpu_median_s                 events_on        0.5000
+doc_scan  job_cpu_min_s                    events_off       0.4360
+doc_scan  job_cpu_min_s                    events_on        0.4520
+doc_scan  events_per_run                   events_on        2160
+doc_scan  progress_updates_visible         events_on        2160
+doc_scan  progress_updates_visible         events_off       0
+ALL       unit_and_fault_tests             board            49
+ALL       unit_and_fault_tests_passed      board            49
+ALL       fault_tests                      board            40
+ALL       fault_tests_passed               board            40
+ALL       broken_manifests                 validator        24
+ALL       broken_manifests_rejected        validator        24
+ALL       manifests_valid                  validator        4
+-- evaluation table: ok (0s)
+
+== numbers in the docs match results/
+68 numbers checked, 0 mismatched
+-- numbers in the docs match results/: ok (0s)
+run_all: all steps ok; results in results/, logs in logs/
+
+== docs check after copying the numbers into the docs (tools/sync_doc_numbers.py)
+OK   docs/M2.md:22 4 <- eval_m2.csv|ALL|manifests_valid|validator (file value 4)
+OK   docs/M2.md:23 24 <- eval_m2.csv|ALL|broken_manifests_rejected|validator (file value 24)
+OK   docs/M2.md:23 24 <- eval_m2.csv|ALL|broken_manifests|validator (file value 24)
+OK   docs/M2.md:45 16 <- eval_m2.csv|ALL|verdicts_correct|board (file value 16)
+OK   docs/M2.md:45 11 <- eval_m2.csv|ALL|verdicts_correct|runner_baseline (file value 11)
+OK   docs/M2.md:46 1.00 <- eval_m2.csv|ALL|verdict_accuracy|board (file value 1.0000)
+OK   docs/M2.md:46 0.69 <- eval_m2.csv|ALL|verdict_accuracy|runner_baseline (file value 0.6875)
+OK   docs/M2.md:47 1.00 <- eval_m2.csv|REAL|verdict_accuracy|board (file value 1.0000)
+OK   docs/M2.md:47 0.85 <- eval_m2.csv|REAL|verdict_accuracy|runner_baseline (file value 0.8462)
+OK   docs/M2.md:48 3 <- eval_m2.csv|SCENARIOS|verdicts_correct|board (file value 3)
+OK   docs/M2.md:48 0 <- eval_m2.csv|SCENARIOS|verdicts_correct|runner_baseline (file value 0)
+OK   docs/M2.md:49 0 <- eval_m2.csv|ALL|false_passes|board (file value 0)
+OK   docs/M2.md:49 2 <- eval_m2.csv|ALL|false_passes|runner_baseline (file value 2)
+OK   docs/M2.md:50 2 <- eval_m2.csv|ALL|hung_or_killed_shown_timed_out|board (file value 2)
+OK   docs/M2.md:50 0 <- eval_m2.csv|ALL|hung_or_killed_shown_timed_out|runner_baseline (file value 0)
+OK   docs/M2.md:51 16 <- eval_m2.csv|ALL|board_matches_hand_check|board (file value 16)
+OK   docs/M2.md:59 0.0060 <- eval_m2.csv|ALL|update_delay_max_s|board|lt:2 (file value 0.0060 < 2)
+OK   docs/M2.md:60 0.0031 <- eval_m2.csv|ALL|update_delay_median_s|board|lt:2 (file value 0.0031 < 2)
+OK   docs/M2.md:61 23.4 <- eval_m2.csv|ALL|board_rss_peak_mb|board|lt:300 (file value 23.4000 < 300)
+OK   docs/M2.md:62 27.2 <- eval_m2.csv|ALL|regression_wall_s|board|lt:600 (file value 27.2000 < 600)
+OK   docs/M2.md:66 40 <- eval_m2.csv|ALL|fault_tests_passed|board (file value 40)
+OK   docs/M2.md:66 40 <- eval_m2.csv|ALL|fault_tests|board (file value 40)
+OK   docs/M2.md:66 49 <- eval_m2.csv|ALL|unit_and_fault_tests_passed|board (file value 49)
+OK   docs/M2.md:75 0 <- eval_m2.csv|doc_scan|progress_updates_visible|events_off (file value 0)
+OK   docs/M2.md:75 2160 <- eval_m2.csv|doc_scan|progress_updates_visible|events_on (file value 2160)
+OK   docs/M2.md:75 1.46 <- eval_m2.csv|doc_scan|emit_us_per_event|events_on|lt:50 (file value 1.4600 < 50)
+OK   docs/M2.md:75 0.6 <- eval_m2.csv|doc_scan|estimated_overhead_pct_from_emit_cost|events_on|lt:10 (file value 0.6000 < 10)
+OK   docs/M2.md:75 43.1 <- eval_m2.csv|doc_scan|mc1_bytes_per_event|events_on (file value 43.1000)
+OK   docs/M2.md:75 93.7 <- eval_m2.csv|doc_scan|json_bytes_per_event|events_on (file value 93.7000)
+OK   docs/M2.md:75 2.66 <- eval_m2.csv|doc_scan|board_parse_us_per_event|events_on|lt:50 (file value 2.6600 < 50)
+OK   docs/M2.md:75 3.7 <- eval_m2.csv|doc_scan|event_overhead_pct|events_on|lt:60 (file value 3.7000 < 60)
+OK   docs/M2.md:75 6.1 <- eval_m2.csv|doc_scan|event_overhead_median_paired_pct|events_on|lt:60 (file value 6.1000 < 60)
+OK   docs/M2.md:75 68 <- eval_m2.csv|doc_scan|job_cpu_spread_pct|events_on|lt:500 (file value 68.0000 < 500)
+OK   docs/INNOVATION.md:16 0 <- eval_m2.csv|doc_scan|progress_updates_visible|events_off (file value 0)
+OK   docs/INNOVATION.md:16 2160 <- eval_m2.csv|doc_scan|progress_updates_visible|events_on (file value 2160)
+OK   docs/INNOVATION.md:17 1.46 <- eval_m2.csv|doc_scan|emit_us_per_event|events_on|lt:50 (file value 1.4600 < 50)
+OK   docs/INNOVATION.md:18 0.6 <- eval_m2.csv|doc_scan|estimated_overhead_pct_from_emit_cost|events_on|lt:10 (file value 0.6000 < 10)
+OK   docs/INNOVATION.md:19 43.1 <- eval_m2.csv|doc_scan|mc1_bytes_per_event|events_on (file value 43.1000)
+OK   docs/INNOVATION.md:19 93.7 <- eval_m2.csv|doc_scan|json_bytes_per_event|events_on (file value 93.7000)
+OK   docs/INNOVATION.md:20 2.66 <- eval_m2.csv|doc_scan|board_parse_us_per_event|events_on|lt:50 (file value 2.6600 < 50)
+OK   docs/INNOVATION.md:21 0.436 <- eval_m2.csv|doc_scan|job_cpu_min_s|events_off|lt:30 (file value 0.4360 < 30)
+OK   docs/INNOVATION.md:21 0.452 <- eval_m2.csv|doc_scan|job_cpu_min_s|events_on|lt:30 (file value 0.4520 < 30)
+OK   docs/INNOVATION.md:21 3.7 <- eval_m2.csv|doc_scan|event_overhead_pct|events_on|lt:60 (file value 3.7000 < 60)
+OK   docs/INNOVATION.md:22 6.1 <- eval_m2.csv|doc_scan|event_overhead_median_paired_pct|events_on|lt:60 (file value 6.1000 < 60)
+OK   docs/INNOVATION.md:23 68 <- eval_m2.csv|doc_scan|job_cpu_spread_pct|events_on|lt:500 (file value 68.0000 < 500)
+OK   docs/FINAL.md:16 4 <- eval_m2.csv|ALL|manifests_valid|validator (file value 4)
+OK   docs/FINAL.md:17 0.0060 <- eval_m2.csv|ALL|update_delay_max_s|board|lt:2 (file value 0.0060 < 2)
+OK   docs/FINAL.md:17 0.0031 <- eval_m2.csv|ALL|update_delay_median_s|board|lt:2 (file value 0.0031 < 2)
+OK   docs/FINAL.md:18 2 <- eval_m2.csv|ALL|hung_or_killed_shown_timed_out|board (file value 2)
+OK   docs/FINAL.md:18 0 <- eval_m2.csv|ALL|false_passes|board (file value 0)
+OK   docs/FINAL.md:19 23.4 <- eval_m2.csv|ALL|board_rss_peak_mb|board|lt:300 (file value 23.4000 < 300)
+OK   docs/FINAL.md:38 16 <- eval_m2.csv|ALL|verdicts_correct|board (file value 16)
+OK   docs/FINAL.md:38 11 <- eval_m2.csv|ALL|verdicts_correct|runner_baseline (file value 11)
+OK   docs/FINAL.md:39 1.00 <- eval_m2.csv|ALL|verdict_accuracy|board (file value 1.0000)
+OK   docs/FINAL.md:39 0.69 <- eval_m2.csv|ALL|verdict_accuracy|runner_baseline (file value 0.6875)
+OK   docs/FINAL.md:40 1.00 <- eval_m2.csv|REAL|verdict_accuracy|board (file value 1.0000)
+OK   docs/FINAL.md:40 0.85 <- eval_m2.csv|REAL|verdict_accuracy|runner_baseline (file value 0.8462)
+OK   docs/FINAL.md:41 0 <- eval_m2.csv|ALL|false_passes|board (file value 0)
+OK   docs/FINAL.md:41 2 <- eval_m2.csv|ALL|false_passes|runner_baseline (file value 2)
+OK   docs/FINAL.md:42 40 <- eval_m2.csv|ALL|fault_tests_passed|board (file value 40)
+OK   docs/FINAL.md:42 40 <- eval_m2.csv|ALL|fault_tests|board (file value 40)
+OK   docs/FINAL.md:43 24 <- eval_m2.csv|ALL|broken_manifests_rejected|validator (file value 24)
+OK   docs/FINAL.md:43 24 <- eval_m2.csv|ALL|broken_manifests|validator (file value 24)
+OK   docs/FINAL.md:45 2160 <- eval_m2.csv|doc_scan|progress_updates_visible|events_on (file value 2160)
+OK   docs/FINAL.md:45 0 <- eval_m2.csv|doc_scan|progress_updates_visible|events_off (file value 0)
+OK   docs/FINAL.md:45 1.46 <- eval_m2.csv|doc_scan|emit_us_per_event|events_on|lt:50 (file value 1.4600 < 50)
+OK   docs/FINAL.md:45 0.6 <- eval_m2.csv|doc_scan|estimated_overhead_pct_from_emit_cost|events_on|lt:10 (file value 0.6000 < 10)
+OK   docs/FINAL.md:45 43.1 <- eval_m2.csv|doc_scan|mc1_bytes_per_event|events_on (file value 43.1000)
+68 numbers checked, 0 mismatched

@@ -1,0 +1,17 @@
+input,env,test,seed,scenario,true_verdict,evidence_pattern,root_cause,why
+gpio/regs_main@1,gpio,regs_main,1,,passed,^TEST PASSED$,tb/tb_gpio_lite.sv:110,all 7 CHECK lines say PASS and TEST PASSED is printed only when errors == 0
+gpio/regs_rc2@1,gpio,regs_rc2,1,,failed,^ERROR reset DEBOUNCE,rtl/gpio_lite_rc2.sv:102 vs tb/tb_gpio_lite.sv:52,"DEBOUNCE resets to 17 (0x11), the check expects 0x10; the test runs to the end and correctly fails"
+gpio/quick_rc2@1,gpio,quick_rc2,1,,failed,^ERROR reset DEBOUNCE,tb/tb_gpio_quick.sv:110,"same failing reset check as regs_rc2 (CHECK reset FAIL), but this testbench prints TEST PASSED without looking at the error count"
+gpio/irq_wait@1,gpio,irq_wait,1,,timed_out,^# ended: killed after,tb/tb_irq_wait.sv:3,"wait (0) never returns while the clock keeps running, so vvp never ends; the runner prints nothing"
+skb/smoke@1,skb,smoke,1,,passed,TEST PASSED \(\d+ beats\),tb/tb_skb_smoke.sv:24,"order and count checks pass (bad == 0, got == sent, sent > 20)"
+skb/smoke_nightly@1,skb,smoke_nightly,1,,failed,TEST FAILED sent \d+ got \d+ errors [1-9],rtl/skb_stream_nightly.sv:25,"s_ready is tied to 1, so beats are accepted while both slots are full and are overwritten"
+skb/smoke_eco17@1,skb,smoke_eco17,1,,error,syntax error,rtl/skb_stream_eco17.sv:25,"missing ';' after the ECO-17 assign: Verilator cannot build, no simulation runs and no JUnit file is written; the runner still prints done"
+skb/smoke@5,skb,smoke,5,,passed,TEST PASSED \(\d+ beats\),tb/tb_skb_smoke.sv:24,same as seed 1 with another random stream
+skb/smoke_nightly@5,skb,smoke_nightly,5,,failed,TEST FAILED sent \d+ got \d+ errors [1-9],rtl/skb_stream_nightly.sv:25,same as seed 1
+skb/smoke_eco17@5,skb,smoke_eco17,5,,error,syntax error,rtl/skb_stream_eco17.sv:25,same as seed 1: the seed cannot matter when nothing builds
+checks/tmr_export,checks,tmr_export,,,passed,"^10 records, 0 invalid$",date/tmr_export.reg.jsonl,"validate.py checked all 10 records (schema, field rules, quotes against the datasheet) and found none invalid"
+checks/tmr_export_v2,checks,tmr_export_v2,,,failed,TMR-CTRL: field EN: outside width 32,date/tmr_export_v2.reg.jsonl:1,"CTRL.EN has msb 40 in a 32-bit register; validate.py ran and reported 1 invalid record"
+checks/gpio_export,checks,gpio_export,,,error,^FileNotFoundError,verifica.py:7 and notes/cum_rulam.md:9,"gpio_export is listed but date/gpio_export.reg.jsonl does not exist yet (Andrei makes it next week): nothing was checked"
+S1 stale JUnit: skb/smoke_eco17@1,skb,smoke_eco17,1,stale_junit,error,syntax error,rtl/skb_stream_eco17.sv:25,"a passing junit_smoke_eco17.xml from an earlier run is still in results/; this run built nothing and wrote nothing, so that file is not its verdict"
+S2 no jsonschema: checks/tmr_export,checks,tmr_export,,no_jsonschema,error,ImportError: jsonschema is not installed,common/validate.py:14,"validate.py stops at 'import jsonschema' and checks 0 records, yet verifica.py prints rezultat: ESUAT as if the file were wrong"
+S3 Ctrl+C: gpio/irq_wait@1,gpio,irq_wait,1,ctrl_c,timed_out,^# ended: stopped with SIGINT,notes/cum_rulam.md:5,"Ioana stops the hanging test with Ctrl+C (SIGINT to the whole process group) after 2 s: the test was killed, it did not pass or fail"

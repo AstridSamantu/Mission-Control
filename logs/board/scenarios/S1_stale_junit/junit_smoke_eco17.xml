@@ -1,0 +1,6 @@
+<?xml version="1.0"?>
+<testsuite name="skb" tests="1" failures="0">
+  <testcase classname="skb" name="smoke_eco17"><system-out><![CDATA[TEST PASSED (81 beats)
+- /home/claude/out/stage_final/Final_T11_Nume/data/pack/envs/env_radu_skb/tb/tb_skb_smoke.sv:25: Verilog $finish
+]]></system-out></testcase>
+</testsuite>

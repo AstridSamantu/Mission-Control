@@ -1,0 +1,51 @@
+tests/fixtures/broken_manifests/b01_not_json.json: INVALID (1 error(s), 0 warning(s))
+  ERROR $: not valid JSON: Expecting property name enclosed in double quotes at line 5 column 19
+tests/fixtures/broken_manifests/b02_missing_run.json: INVALID (1 error(s), 0 warning(s))
+  ERROR run: required key missing
+tests/fixtures/broken_manifests/b03_typo_key.json: INVALID (1 error(s), 0 warning(s))
+  ERROR decription: unknown key (did you mean 'description'?)
+tests/fixtures/broken_manifests/b04_no_test_placeholder.json: INVALID (1 error(s), 0 warning(s))
+  ERROR run.command: must contain {test}
+tests/fixtures/broken_manifests/b05_bad_regex.json: INVALID (1 error(s), 0 warning(s))
+  ERROR verdict.fail_patterns[0]: invalid regex: missing ), unterminated subpattern at position 6
+tests/fixtures/broken_manifests/b06_root_missing.json: INVALID (2 error(s), 0 warning(s))
+  ERROR root: folder not found: ../envs/does_not_exist (relative to broken_manifests/)
+  ERROR run.command: script 'fake.py' not found in root
+tests/fixtures/broken_manifests/b07_absolute_root.json: INVALID (1 error(s), 0 warning(s))
+  ERROR root: absolute path is not portable; give it relative to the manifest file
+tests/fixtures/broken_manifests/b08_no_timeout.json: INVALID (1 error(s), 0 warning(s))
+  ERROR run.timeout_s: required: a hung test must end as timed out
+tests/fixtures/broken_manifests/b09_seed_mismatch.json: INVALID (1 error(s), 0 warning(s))
+  ERROR run.command: seeds.supported is true but the command has no {seed}
+tests/fixtures/broken_manifests/b10_unknown_placeholder.json: INVALID (2 error(s), 0 warning(s))
+  ERROR run.command: unknown placeholder {tst}; allowed: {out}, {plusargs}, {python}, {root}, {seed}, {test}
+  ERROR run.command: must contain {test}
+tests/fixtures/broken_manifests/b11_pattern_matches_everything.json: INVALID (1 error(s), 0 warning(s))
+  ERROR verdict.pass_pattern: pattern matches the empty string, so it would match every log
+tests/fixtures/broken_manifests/b12_no_pass_source.json: INVALID (1 error(s), 0 warning(s))
+  ERROR verdict: no way to decide PASS: give pass_pattern or junit
+tests/fixtures/broken_manifests/b13_exit_code_overlap.json: INVALID (1 error(s), 0 warning(s))
+  ERROR verdict.fail_exit_codes: overlaps ok_exit_codes: [0]
+tests/fixtures/broken_manifests/b14_duplicate_tests.json: INVALID (1 error(s), 0 warning(s))
+  ERROR list.tests: duplicate test names
+tests/fixtures/broken_manifests/b15_plusargs_mismatch.json: INVALID (1 error(s), 0 warning(s))
+  ERROR run.command: plusargs is true but the command has no {plusargs}
+tests/fixtures/broken_manifests/b16_bad_kind.json: INVALID (2 error(s), 0 warning(s))
+  ERROR kind: must be 'tests' or 'job'
+  ERROR list: a job has no test list
+tests/fixtures/broken_manifests/b17_list_both.json: INVALID (1 error(s), 0 warning(s))
+  ERROR list: give exactly one of 'command' or 'tests'
+tests/fixtures/broken_manifests/b18_list_command_fails.json: INVALID (1 error(s), 0 warning(s))
+  ERROR list: list command exit code 2: unknown mode no_such_mode
+tests/fixtures/broken_manifests/b19_script_missing.json: INVALID (1 error(s), 0 warning(s))
+  ERROR run.command: script 'fake_runner.py' not found in root
+tests/fixtures/broken_manifests/b20_negative_timeout.json: INVALID (1 error(s), 0 warning(s))
+  ERROR run.timeout_s: must be > 0 and <= 86400
+tests/fixtures/broken_manifests/b21_unclosed_quote.json: INVALID (1 error(s), 0 warning(s))
+  ERROR run.command: cannot be split into words: No closing quotation
+tests/fixtures/broken_manifests/b22_junit_absolute.json: INVALID (1 error(s), 0 warning(s))
+  ERROR verdict.junit.path: absolute path is not portable
+tests/fixtures/broken_manifests/b23_wrong_version.json: INVALID (1 error(s), 0 warning(s))
+  ERROR manifest_version: must be 1
+tests/fixtures/broken_manifests/b24_list_for_job.json: INVALID (1 error(s), 0 warning(s))
+  ERROR list: a job has no test list

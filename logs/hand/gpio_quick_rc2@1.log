@@ -1,0 +1,19 @@
+# input: gpio/quick_rc2@1
+# command: python3 sim.py --test quick_rc2 --seed 1 --out logs/hand/out/quick_rc2@1
+# cwd: data/pack/envs/env_ioana_gpio
+# ended: exited
+# exit code: 0
+# duration: 0.07 s
+---- runner output ----
+ERROR reset DEBOUNCE: addr 18 read 00000011 resp 0, expected 00000010 OKAY
+CHECK reset FAIL (1)
+CHECK rw_walk PASS
+CHECK ro_ignore PASS
+CHECK ro_hw_load PASS
+CHECK w1c PASS
+CHECK strobe PASS
+CHECK unmapped PASS
+TEST PASSED
+data/pack/envs/env_ioana_gpio/tb/tb_gpio_quick.sv:111: $finish called at 5980000 (1ps)
+
+*** TEST PASS ***

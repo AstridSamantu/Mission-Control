@@ -1,0 +1,34 @@
+{
+  "manifest_version": 1,
+  "name": "broken",
+  "description": "a manifest with one planted defect",
+  "kind": "tests",
+  "root": "../envs/fake",
+  "requires": [],
+  "list": {
+    "tests": [
+      "pass",
+      "fail",
+      "pass"
+    ]
+  },
+  "run": {
+    "command": "{python} fake.py {test} --seed {seed}",
+    "timeout_s": 10
+  },
+  "seeds": {
+    "supported": true,
+    "default": [
+      1
+    ]
+  },
+  "verdict": {
+    "ok_exit_codes": [
+      0
+    ],
+    "fail_patterns": [
+      "^TEST FAILED"
+    ],
+    "pass_pattern": "^TEST PASSED$"
+  }
+}

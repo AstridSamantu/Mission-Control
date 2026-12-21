@@ -1,0 +1,22 @@
+# input: S3 Ctrl+C: gpio/irq_wait@1
+# scenario: stopped with Ctrl+C (SIGINT to the process group) after 2 s, as in notes/cum_rulam.md
+# command: python3 sim.py --test irq_wait --seed 1 --out logs/hand/out/irq_wait@1
+# cwd: data/pack/envs/env_ioana_gpio
+# ended: stopped with SIGINT after 2 s
+# exit code: -2
+# duration: 2.02 s
+---- runner output ----
+Traceback (most recent call last):
+  File "data/pack/envs/env_ioana_gpio/sim.py", line 21, in <module>
+    r = subprocess.run(["vvp", "-n", str(out / "sim.vvp"), f"+SEED={a.seed}"], capture_output=True, text=True); log += r.stdout
+  File "/usr/local/lib/python3.13/subprocess.py", line 557, in run
+    stdout, stderr = process.communicate(input, timeout=timeout)
+                     ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/subprocess.py", line 1223, in communicate
+    stdout, stderr = self._communicate(input, endtime, timeout)
+                     ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/subprocess.py", line 2155, in _communicate
+    ready = selector.select(timeout)
+  File "/usr/local/lib/python3.13/selectors.py", line 398, in select
+    fd_event_list = self._selector.poll(timeout)
+KeyboardInterrupt

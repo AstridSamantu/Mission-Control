@@ -1,0 +1,15 @@
+# input: skb/smoke_eco17@1
+# command: python3 regress.py -t smoke_eco17 -s 1
+# cwd: data/pack/envs/env_radu_skb
+# ended: exited
+# exit code: 0
+# duration: 0.09 s
+---- runner output ----
+done
+---- by hand: results/junit_smoke_eco17.xml: NOT FOUND ----
+---- by hand: verilator --lint-only rtl/skb_stream_eco17.sv (exit 1) ----
+%Error: rtl/skb_stream_eco17.sv:26:3: syntax error, unexpected assign, expecting ',' or ';'
+   26 |   assign m_valid = (count != 2'd0);
+      |   ^~~~~~
+%Error: Exiting due to 1 error(s)
+

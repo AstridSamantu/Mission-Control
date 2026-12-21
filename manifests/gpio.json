@@ -1,0 +1,25 @@
+{
+  "manifest_version": 1,
+  "name": "gpio",
+  "description": "Ioana - GPIO-Lite register file on Icarus Verilog, runner sim.py (unchanged)",
+  "kind": "tests",
+  "root": "../data/pack/envs/env_ioana_gpio",
+  "requires": ["iverilog", "vvp"],
+  "list": {"command": "{python} sim.py --list"},
+  "run": {"command": "{python} sim.py --test {test} --seed {seed} --out {out}", "timeout_s": 15, "max_parallel": 2},
+  "seeds": {"supported": true, "default": [1], "effective": false},
+  "plusargs": false,
+  "log": {"files": ["{out}/sim.log"]},
+  "verdict": {
+    "ok_exit_codes": [0],
+    "error_patterns": ["^Traceback \\(most recent call last\\)", ":\\d+: syntax error", ": error: ", "^I give up", "Unable to open", "^VVP error", "^No top level modules"],
+    "fail_patterns": ["^ERROR ", "^CHECK \\S+ FAIL", "^TEST FAILED"],
+    "pass_pattern": "^TEST PASSED\\s*$"
+  },
+  "runner_verdict": {"pass_pattern": "^\\*\\*\\* TEST PASS \\*\\*\\*$", "fail_pattern": "^\\*\\*\\* TEST FAIL \\*\\*\\*$"},
+  "notes": [
+    "sim.py always exits 0 and prints *** TEST PASS *** when the text TEST PASSED appears anywhere: the board reads the testbench lines instead (DECISIONS D-03, D-04).",
+    "The testbenches never read +SEED, so the seed has no effect (seeds.effective = false, D-09).",
+    "irq_wait never ends: run.timeout_s ends it and the whole process group is killed, including vvp (D-05)."
+  ]
+}

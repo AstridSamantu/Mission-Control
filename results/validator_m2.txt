@@ -1,0 +1,4 @@
+manifests/checks.json: VALID (3 test(s): tmr_export, tmr_export_v2, gpio_export; 0 warning(s))
+manifests/doc_scan.json: VALID (1 test(s): doc_scan; 0 warning(s))
+manifests/gpio.json: VALID (4 test(s): regs_main, regs_rc2, quick_rc2, irq_wait; 0 warning(s))
+manifests/skb.json: VALID (3 test(s): smoke, smoke_nightly, smoke_eco17; 0 warning(s))

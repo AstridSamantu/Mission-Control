@@ -1,0 +1,17 @@
+# input: skb/smoke@1
+# command: python3 regress.py -t smoke -s 1
+# cwd: data/pack/envs/env_radu_skb
+# ended: exited
+# exit code: 0
+# duration: 6.08 s
+---- runner output ----
+done
+---- by hand: results/junit_smoke.xml (modified 0 s ago) ----
+<?xml version="1.0"?>
+<testsuite name="skb" tests="1" failures="0">
+  <testcase classname="skb" name="smoke"><system-out><![CDATA[TEST PASSED (81 beats)
+- /home/claude/out/stage_final/Final_T11_Nume/data/pack/envs/env_radu_skb/tb/tb_skb_smoke.sv:25: Verilog $finish
+]]></system-out></testcase>
+</testsuite>
+---- by hand: verilator --lint-only rtl/skb_stream.sv (exit 0) ----
+(no messages)

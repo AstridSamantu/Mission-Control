@@ -1,0 +1,24 @@
+{
+  "manifest_version": 1,
+  "name": "checks",
+  "description": "Andrei - register-file checks with the shared validator, runner verifica.py (unchanged)",
+  "kind": "tests",
+  "root": "../data/pack/envs/env_andrei_checks",
+  "requires": [],
+  "list": {"command": "{python} verifica.py --lista"},
+  "run": {"command": "{python} verifica.py {test}", "timeout_s": 60, "max_parallel": 2},
+  "seeds": {"supported": false},
+  "plusargs": false,
+  "verdict": {
+    "ok_exit_codes": [0],
+    "error_patterns": ["^Traceback \\(most recent call last\\)"],
+    "require_patterns": ["^\\d+ records, \\d+ invalid$"],
+    "fail_patterns": ["^FAIL ", "^\\d+ records, [1-9]\\d* invalid$"],
+    "pass_pattern": "^[1-9]\\d* records, 0 invalid$"
+  },
+  "runner_verdict": {"pass_pattern": "^rezultat: REUSIT$", "fail_pattern": "^rezultat: ESUAT$"},
+  "notes": [
+    "verifica.py prints 'rezultat: ESUAT' whenever validate.py exits non-zero, also when validate.py crashed and checked nothing: the board requires validate.py's own summary line (D-08).",
+    "gpio_export is listed but its data file does not exist yet: the run ends with a traceback, which is an error, not a failure (D-06)."
+  ]
+}

@@ -1,0 +1,13 @@
+# input: checks/tmr_export_v2
+# command: python3 verifica.py tmr_export_v2
+# cwd: data/pack/envs/env_andrei_checks
+# ended: exited
+# exit code: 0
+# duration: 0.41 s
+---- runner output ----
+FAIL data/pack/envs/env_andrei_checks/date/tmr_export_v2.reg.jsonl:1 TMR-CTRL: field EN: outside width 32
+FAIL data/pack/envs/env_andrei_checks/date/tmr_export_v2.reg.jsonl:1 TMR-CTRL: field PERIODIC: overlaps another field
+FAIL data/pack/envs/env_andrei_checks/date/tmr_export_v2.reg.jsonl:1 TMR-CTRL: field PRESCALE_EN: overlaps another field
+10 records, 1 invalid
+
+rezultat: ESUAT

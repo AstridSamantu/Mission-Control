@@ -1,0 +1,54 @@
+test_bad_rerun_list_line_is_refused (test_cli.Cli.test_bad_rerun_list_line_is_refused) ... ok
+test_kill_matrix_artifact_is_shown_as_rows (test_cli.Cli.test_kill_matrix_artifact_is_shown_as_rows) ... ok
+test_rerun_list_runs_exactly_the_listed_tests (test_cli.Cli.test_rerun_list_runs_exactly_the_listed_tests) ... ok
+test_every_pack_file_is_unchanged (test_envs_untouched.Untouched.test_every_pack_file_is_unchanged) ... ok
+test_junit_pass_fail_error_skip_malformed (test_faults_backend.JUnitVerdicts.test_junit_pass_fail_error_skip_malformed) ... ok
+test_missing_junit_is_error (test_faults_backend.JUnitVerdicts.test_missing_junit_is_error) ... ok
+test_old_junit_from_an_earlier_run_is_not_read_as_pass (test_faults_backend.JUnitVerdicts.test_old_junit_from_an_earlier_run_is_not_read_as_pass) ... ok
+test_recent_but_unchanged_junit_is_also_stale (test_faults_backend.JUnitVerdicts.test_recent_but_unchanged_junit_is_also_stale) ... ok
+test_program_that_cannot_start_is_error (test_faults_backend.LaunchFailure.test_program_that_cannot_start_is_error) ... ok
+test_real_summary_passes (test_faults_backend.SummaryLines.test_real_summary_passes) ... ok
+test_runner_says_failed_but_the_check_never_ran (test_faults_backend.SummaryLines.test_runner_says_failed_but_the_check_never_ran) ... ok
+test_zero_records_checked_is_not_a_pass (test_faults_backend.SummaryLines.test_zero_records_checked_is_not_a_pass) ... ok
+test_fail_line_beats_a_pass_summary (test_faults_backend.TextVerdicts.test_fail_line_beats_a_pass_summary) ... ok
+test_no_verdict_line_is_error (test_faults_backend.TextVerdicts.test_no_verdict_line_is_error) ... ok
+test_pass_and_fail_counted_from_the_lines (test_faults_backend.TextVerdicts.test_pass_and_fail_counted_from_the_lines) ... ok
+test_pass_text_inside_another_line_is_not_a_pass (test_faults_backend.TextVerdicts.test_pass_text_inside_another_line_is_not_a_pass) ... ok
+test_traceback_is_error_not_failed (test_faults_backend.TextVerdicts.test_traceback_is_error_not_failed) ... ok
+test_unexpected_exit_code_is_error (test_faults_backend.TextVerdicts.test_unexpected_exit_code_is_error) ... ok
+test_crash_by_signal_is_error (test_faults_backend.TimeoutsAndKills.test_crash_by_signal_is_error) ... ok
+test_hung_child_is_killed_with_its_parent (test_faults_backend.TimeoutsAndKills.test_hung_child_is_killed_with_its_parent) ... ok
+test_hung_test_ends_timed_out_never_passed (test_faults_backend.TimeoutsAndKills.test_hung_test_ends_timed_out_never_passed) ... ok
+test_killed_from_outside_is_timed_out_never_passed (test_faults_backend.TimeoutsAndKills.test_killed_from_outside_is_timed_out_never_passed) ... ok
+test_pass_line_then_hang_is_timed_out_not_passed (test_faults_backend.TimeoutsAndKills.test_pass_line_then_hang_is_timed_out_not_passed) ... ok
+test_process_left_behind_after_exit_is_killed (test_faults_backend.TimeoutsAndKills.test_process_left_behind_after_exit_is_killed) ... ok
+test_stop_from_the_board_is_timed_out (test_faults_backend.TimeoutsAndKills.test_stop_from_the_board_is_timed_out) ... ok
+test_added_test_input_is_checked (test_faults_board.BoardFaults.test_added_test_input_is_checked) ... ok
+test_added_test_runs_with_its_seeds_and_plusargs (test_faults_board.BoardFaults.test_added_test_runs_with_its_seeds_and_plusargs) ... ok
+test_baseline_is_the_previous_full_run (test_faults_board.BoardFaults.test_baseline_is_the_previous_full_run) ... ok
+test_cancelled_queued_test_is_error_not_passed (test_faults_board.BoardFaults.test_cancelled_queued_test_is_error_not_passed) ... ok
+test_failed_build_means_tests_did_not_run (test_faults_board.BoardFaults.test_failed_build_means_tests_did_not_run) ... ok
+test_invalid_manifest_does_not_stop_the_others_and_reload_adds_new_ones (test_faults_board.BoardFaults.test_invalid_manifest_does_not_stop_the_others_and_reload_adds_new_ones) ... ok
+test_max_parallel_of_an_environment_is_respected (test_faults_board.BoardFaults.test_max_parallel_of_an_environment_is_respected) ... ok
+test_broken_lines_are_reported (test_faults_events.EventParser.test_broken_lines_are_reported) ... ok
+test_format_round_trip (test_faults_events.EventParser.test_format_round_trip) ... ok
+test_ordinary_output_is_ignored (test_faults_events.EventParser.test_ordinary_output_is_ignored) ... ok
+test_progress_keeps_last_state_per_stage (test_faults_events.EventParser.test_progress_keeps_last_state_per_stage) ... ok
+test_valid_line (test_faults_events.EventParser.test_valid_line) ... ok
+test_broken_events_are_counted_and_the_run_still_gets_its_verdict (test_faults_events.EventsThroughTheRunner.test_broken_events_are_counted_and_the_run_still_gets_its_verdict) ... ok
+test_events_arrive_while_the_job_runs (test_faults_events.EventsThroughTheRunner.test_events_arrive_while_the_job_runs) ... ok
+test_duplicate_environment_names_are_rejected (test_faults_validator.BrokenManifests.test_duplicate_environment_names_are_rejected) ... ok
+test_every_broken_manifest_is_rejected_with_its_reason (test_faults_validator.BrokenManifests.test_every_broken_manifest_is_rejected_with_its_reason) ... ok
+test_missing_tool_is_a_warning_not_an_error (test_faults_validator.BrokenManifests.test_missing_tool_is_a_warning_not_an_error) ... ok
+test_stale_junit_allowed_only_with_a_warning (test_faults_validator.BrokenManifests.test_stale_junit_allowed_only_with_a_warning) ... ok
+test_the_three_real_manifests_and_the_job_are_valid (test_faults_validator.BrokenManifests.test_the_three_real_manifests_and_the_job_are_valid) ... ok
+test_bad_requests_are_refused_with_a_reason (test_server.ServerTests.test_bad_requests_are_refused_with_a_reason) ... ok
+test_finished_test_reaches_a_live_client_within_2_s (test_server.ServerTests.test_finished_test_reaches_a_live_client_within_2_s) ... ok
+test_log_streaming (test_server.ServerTests.test_log_streaming) ... ok
+test_page_shows_the_six_states (test_server.ServerTests.test_page_shows_the_six_states) ... ok
+test_state_api (test_server.ServerTests.test_state_api) ... ok
+
+----------------------------------------------------------------------
+Ran 49 tests in 12.431s
+
+OK

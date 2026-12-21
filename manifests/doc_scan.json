@@ -1,0 +1,14 @@
+{
+  "manifest_version": 1,
+  "name": "doc_scan",
+  "description": "Non-test job: scans the hand-over documents (PDF pages, RTL, register files) and reports progress with mc1 events",
+  "kind": "job",
+  "root": "../jobs",
+  "requires": [],
+  "run": {"command": "{python} doc_scan.py --pack ../data/pack --repeat 2 --sleep 0.05", "timeout_s": 300},
+  "verdict": {
+    "ok_exit_codes": [0],
+    "error_patterns": ["^Traceback \\(most recent call last\\)"]
+  },
+  "events": {"format": "mc1"}
+}

@@ -1,0 +1,9 @@
+CHECK reset PASS
+CHECK rw_walk PASS
+CHECK ro_ignore PASS
+CHECK ro_hw_load PASS
+CHECK w1c PASS
+CHECK strobe PASS
+CHECK unmapped PASS
+TEST PASSED
+/home/claude/out/stage_final/Final_T11_Nume/data/pack/envs/env_ioana_gpio/tb/tb_gpio_lite.sv:111: $finish called at 5980000 (1ps)
